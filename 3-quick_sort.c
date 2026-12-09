@@ -31,7 +31,7 @@ int partition(int *array, int low, int high, size_t size)
 
 	for (j = low; j < high; j++)
 	{
-		if (array[j] < pivot_valu)
+		if (array[j] <= pivot_valu)
 		{
 			if (i != j)
 			{
