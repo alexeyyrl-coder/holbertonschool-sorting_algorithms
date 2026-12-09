@@ -31,16 +31,23 @@ int partition(int *array, int low, int high, size_t size)
 
 	for (j = low; j < high; j++)
 	{
-		if (array[j] <= pivot_valu)
+		if (array[j] < pivot_valu)
 		{
+			if (i != j)
+			{
 			swap(&array[i], &array[j]);
 			print_array(array, size);
+			}
 			i++;
 		}
 	}
 
-	swap(&array[i], &array[high])
-	print_array(array, size);
+	if (i != high)
+	{
+		swap(&array[i], &array[high]);
+		print_array(array, size);
+	}
+
 	return (i);
 }
 
@@ -76,5 +83,5 @@ void quick_sort(int *array, size_t size)
 	if (!array || size < 2)
 		return;
 
-	quick_sort_recur(array, 0, size - 1);
+	quick_sort_recur(array, 0, size - 1, size);
 }
